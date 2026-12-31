@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-trace-bg: #090A12;
+  --color-trace-secondary: #11121D;
+  --color-trace-card: #171526;
+  --color-trace-elevated: #1E1B30;
+  --color-trace-border: #252238;
+  --color-trace-border-strong: #34304E;
+  --color-trace-accent: #A855F7;
+  --color-trace-accent-soft: #9333EA;
+  --color-trace-teal: #00D5C0;
+  --color-trace-risk: #F49A45;
+  --color-trace-critical: #FF5364;
+  --color-trace-text: #F0EFF8;
+  --color-trace-muted: #9292A8;
+  --color-trace-dim: #62627A;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #090A12;
+    color: #F0EFF8;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #090A12;
+    color: #F0EFF8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2A2640 #090A12;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #090A12;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #2A2640;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: #3E385C;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.trace-surface {
+  background-color: #171526;
+  border: 1px solid #252238;
+}
+
+.trace-panel {
+  background-color: #11121D;
+  border: 1px solid #252238;
+}
+
+.trace-hairline-b {
+  border-bottom: 1px solid #252238;
+}
+
+.trace-hairline-r {
+  border-right: 1px solid #252238;
+}
+
+.trace-hairline-t {
+  border-top: 1px solid #252238;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
